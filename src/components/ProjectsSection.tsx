@@ -19,8 +19,8 @@ export function ProjectsSection() {
     setExpandedId((prev) => (prev === id ? null : id));
   };
 
-  const featuredPrimary = PROJECTS.slice(0, 4); // Camera Busy, Workly, FiscalPulse + Cash Water Flow, Wuerld Boost
-  const secondaryBuilds = PROJECTS.slice(4); // AIVORA, YAPO, PayLens
+  const featuredPrimary = PROJECTS.slice(0, 5); // Camera Busy, Workly, FiscalPulse + Cash Water Flow, Wuerld Boost, CodeQuest
+  const secondaryBuilds = PROJECTS.slice(5); // AIVORA, YAPO, PayLens
 
   return (
     <section
@@ -45,7 +45,7 @@ export function ProjectsSection() {
             </motion.h2>
           </div>
           <p className="text-base leading-relaxed text-[#A5B1CC] lg:col-span-5">
-            Seven project entries spanning live web platforms, active product development, public-finance decision support, and hackathon builds.
+            Eight project entries spanning live web platforms, interactive coding education, active product development, public-finance decision support, and hackathon builds.
           </p>
         </div>
 
@@ -250,9 +250,13 @@ function ProjectShowcaseRow({
                 </h3>
               </div>
 
-              {/* Optional Launch / Traction / Recognition Metadata */}
-              {(project.launchNote || project.tractionNote || project.recognitionTag) && (
+              {/* Optional Role / Launch / Traction / Recognition Metadata */}
+              {(project.role || project.launchNote || project.tractionNote || project.recognitionTag) && (
                 <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#22D3EE]">
+                  {project.role && <span className="font-semibold text-[#F4F7FF]">{project.role}</span>}
+                  {project.role && (project.launchNote || project.tractionNote || project.recognitionTag) && (
+                    <span aria-hidden="true">·</span>
+                  )}
                   {project.launchNote && <span>{project.launchNote}</span>}
                   {project.launchNote && project.tractionNote && <span aria-hidden="true">·</span>}
                   {project.tractionNote && <span className="font-semibold">{project.tractionNote}</span>}

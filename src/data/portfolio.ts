@@ -7,6 +7,7 @@ export interface ProjectItem {
   statusTone: 'success' | 'development' | 'hackathon';
   launchNote?: string;
   tractionNote?: string;
+  role?: string;
   tagline?: string;
   url?: string;
   ctaLabel?: string;
@@ -25,6 +26,7 @@ export interface ProjectItem {
     | 'workly'
     | 'fiscal-suite'
     | 'wuerld-boost'
+    | 'codequest'
     | 'aivora'
     | 'yapo'
     | 'paylens';
@@ -182,8 +184,81 @@ export const PROJECTS: ProjectItem[] = [
     visualType: 'wuerld-boost',
   },
   {
-    id: 'aivora',
+    id: 'codequest',
     number: '05',
+    title: 'CodeQuest',
+    category: 'EdTech / Full-Stack Development / Educational Technology',
+    status: 'Live',
+    statusTone: 'success',
+    role: 'Founder & Full-Stack Developer',
+    url: 'https://code-quest-eight-gamma.vercel.app/',
+    ctaLabel: 'View Live Project',
+    accent: 'cyan',
+    summary:
+      'CodeQuest is a gamified coding education platform that transforms programming education into an interactive learning experience. Featuring structured learning paths, coding challenges, quests, progress tracking and achievements, it helps learners build practical programming skills while staying motivated throughout their journey.',
+    subComponents: [
+      {
+        name: 'Interactive Learning',
+        role: 'Structured Paths & Challenges',
+        points: [
+          'Structured coding lessons & interactive learning experiences',
+          'Practical programming challenges & guided learning paths',
+        ],
+      },
+      {
+        name: 'Gamification',
+        role: 'XP, Quests & Milestones',
+        points: [
+          'XP and learning progression with quests and challenges',
+          'Achievements and milestones that keep practice engaging',
+        ],
+      },
+      {
+        name: 'Learner Progress',
+        role: 'Tracking & Profiles',
+        points: [
+          'Learning progress tracking & personalized learning journey',
+          'Learner profiles and progress-based achievements',
+        ],
+      },
+      {
+        name: 'Community',
+        role: 'Peer Collaboration',
+        points: [
+          'Space for learners to connect, discuss, and share knowledge',
+          'Peer learning, collaboration, and sharing project experiences',
+        ],
+      },
+      {
+        name: 'Certificates',
+        role: 'Verified Credentials',
+        points: [
+          'Certificates earned through learning paths and assessments',
+          'Unique certificate identification & public certificate verification',
+        ],
+      },
+      {
+        name: 'Premium Experience',
+        role: 'Tiered Access & Payments',
+        points: [
+          'Payment-enabled access to premium learning features',
+          'Differentiated free and premium learner experiences',
+        ],
+      },
+    ],
+    highlights: [
+      'Addresses beginner intimidation and drop-off by turning static coding lessons into interactive quests and guided paths',
+      'Product conception and development, product architecture, and feature development',
+      'Full-stack implementation across frontend user experience and backend functionality & integration',
+      'Payment and premium-access implementation supporting differentiated free and paid features',
+    ],
+    architectureNote:
+      'Founded and developed end-to-end as a live interactive coding platform where learners build practical programming skills through structured progression.',
+    visualType: 'codequest',
+  },
+  {
+    id: 'aivora',
+    number: '06',
     title: 'AIVORA',
     category: 'AI | Technology | Product Development',
     status: 'In Development',
@@ -195,7 +270,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'yapo',
-    number: '06',
+    number: '07',
     title: 'YAPO',
     category: 'Hackathon Project',
     status: 'OPay Hackathon Project',
@@ -207,7 +282,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'paylens',
-    number: '07',
+    number: '08',
     title: 'PayLens',
     category: 'Hackathon Project | Fintech | AI',
     status: 'PayPal Hackathon Project',
@@ -261,7 +336,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     group: 'Databases',
     summary: 'Application data, auth, and real-time storage',
-    items: ['Firebase'],
+    items: ['Firebase', 'Supabase'],
   },
   {
     group: 'Development Tools',
@@ -280,6 +355,7 @@ export const ALL_SKILLS_TICKER = [
   'Tailwind CSS',
   'Node.js',
   'Firebase',
+  'Supabase',
   'Git',
   'GitHub',
   'VS Code',
@@ -310,7 +386,7 @@ export const CAPABILITIES = [
   {
     num: '05',
     title: 'Authentication and database integration',
-    detail: 'Setting up user accounts, persisted application state, and structured data access with Firebase.',
+    detail: 'Setting up user accounts, persisted application state, and structured data access with Firebase and Supabase.',
   },
   {
     num: '06',

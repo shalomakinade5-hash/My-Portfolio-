@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Check, ArrowRight, ExternalLink, Sparkles, AlertTriangle } from 'lucide-react';
+import { Check, ArrowRight, ExternalLink, Sparkles, AlertTriangle, Trophy, Award, Users } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolio';
 
 interface ProjectVisualProps {
@@ -17,6 +17,8 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
       return <FiscalSuiteVisual url={project.url!} />;
     case 'wuerld-boost':
       return <WuerldBoostVisual url={project.url!} />;
+    case 'codequest':
+      return <CodeQuestVisual url={project.url!} />;
     case 'aivora':
       return <AivoraVisual />;
     case 'yapo':
@@ -535,7 +537,192 @@ function WuerldBoostVisual({ url }: { url: string }) {
   );
 }
 
-/* 05 — AIVORA: Honest AI Tool In Active Development (no invented features) */
+/* 05 — CODEQUEST: Gamified Coding Education Platform Preview */
+function CodeQuestVisual({ url }: { url: string }) {
+  const prefersReducedMotion = useReducedMotion();
+  const [activePillar, setActivePillar] = useState<'paths' | 'gamification' | 'credentials'>('paths');
+
+  const learningWorlds = [
+    {
+      name: 'Python Valley',
+      focus: 'Programming Fundamentals & Python',
+      detail: 'Variables, loops, functions, and guided Python problem solving.',
+    },
+    {
+      name: 'Web Kingdom',
+      focus: 'HTML, CSS, JavaScript & TypeScript',
+      detail: 'Responsive browser interfaces, DOM interactions, and typed modules.',
+    },
+    {
+      name: 'Logic Dungeon',
+      focus: 'Algorithms & Problem-Solving',
+      detail: 'Structured reasoning, boundary conditions, and algorithmic patterns.',
+    },
+  ];
+
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden border border-[#22D3EE]/35 bg-[#111A35] text-[#F4F7FF]">
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full bg-gradient-to-r from-[#2563EB] via-[#22D3EE] to-[#8B5CF6]"
+      />
+      <PreviewFrameChrome
+        domain="code-quest-eight-gamma.vercel.app"
+        label="Open CodeQuest"
+        url={url}
+        accentColor="#22D3EE"
+      />
+
+      <div className="flex flex-1 flex-col justify-between p-6">
+        <div>
+          {/* Interactive View Switcher */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F4F7FF]/12 pb-4">
+            <div className="flex flex-wrap items-center gap-1 border border-[#F4F7FF]/12 bg-[#080B18] p-1">
+              {(
+                [
+                  { id: 'paths', label: 'Learning Paths' },
+                  { id: 'gamification', label: 'XP & Progress' },
+                  { id: 'credentials', label: 'Community & Certs' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActivePillar(tab.id)}
+                  className={`px-3 py-1.5 font-mono text-xs font-medium whitespace-nowrap transition-colors ${
+                    activePillar === tab.id
+                      ? 'bg-[#22D3EE] font-semibold text-[#080B18]'
+                      : 'text-[#A5B1CC] hover:text-[#F4F7FF]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <span className="font-mono text-xs font-semibold text-[#8B5CF6]">
+              Founder &amp; Full-Stack
+            </span>
+          </div>
+
+          {activePillar === 'paths' && (
+            <div className="mt-5 space-y-2.5">
+              {learningWorlds.map((world, idx) => (
+                <div
+                  key={world.name}
+                  className="flex flex-col justify-between gap-1 border border-[#F4F7FF]/12 bg-[#080B18] px-4 py-3 sm:flex-row sm:items-center"
+                >
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[11px] font-semibold text-[#22D3EE] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <span className="font-display text-sm font-bold text-[#F4F7FF]">
+                        {world.name}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-[#A5B1CC]">{world.detail}</p>
+                  </div>
+                  <span className="font-mono text-[11px] text-[#8B5CF6] sm:text-right">
+                    {world.focus}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {activePillar === 'gamification' && (
+            <div className="mt-5 space-y-3">
+              <div className="border border-[#22D3EE]/30 bg-[#080B18] p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 font-mono text-xs text-[#22D3EE]">
+                    <Trophy className="h-4 w-4" aria-hidden="true" />
+                    <span>XP Progression &amp; Quests</span>
+                  </div>
+                  <span className="font-mono text-[11px] text-[#A5B1CC]">Learner Profile</span>
+                </div>
+                <div className="mt-3 h-2 w-full overflow-hidden bg-[#111A35]">
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-[#2563EB] via-[#22D3EE] to-[#8B5CF6]"
+                    initial={prefersReducedMotion ? false : { width: '20%' }}
+                    animate={{ width: '76%' }}
+                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  />
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-[#A5B1CC]">
+                  Tracks lesson completion, quests, XP progression, and progress-based milestones across each learner&apos;s personal journey.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="border border-[#F4F7FF]/12 bg-[#080B18] p-3.5">
+                  <div className="font-mono text-[11px] text-[#22D3EE]">Learner Progress</div>
+                  <div className="mt-1 text-xs text-[#F4F7FF]/90">
+                    Personalized journey &amp; achievement tracking
+                  </div>
+                </div>
+                <div className="border border-[#F4F7FF]/12 bg-[#080B18] p-3.5">
+                  <div className="font-mono text-[11px] text-[#8B5CF6]">Premium Experience</div>
+                  <div className="mt-1 text-xs text-[#F4F7FF]/90">
+                    Payment-enabled access to paid features
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activePillar === 'credentials' && (
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="flex flex-col justify-between border border-[#F4F7FF]/12 bg-[#080B18] p-4">
+                <div>
+                  <div className="flex items-center gap-2 font-mono text-xs text-[#22D3EE]">
+                    <Users className="h-4 w-4" aria-hidden="true" />
+                    <span>Community</span>
+                  </div>
+                  <h4 className="mt-2 font-display text-base font-bold text-[#F4F7FF]">
+                    Peer Learning &amp; Discussions
+                  </h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#A5B1CC]">
+                    Space for learners to connect, share knowledge, collaborate, and showcase projects.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between border border-[#8B5CF6]/35 bg-[#080B18] p-4">
+                <div>
+                  <div className="flex items-center gap-2 font-mono text-xs text-[#8B5CF6]">
+                    <Award className="h-4 w-4" aria-hidden="true" />
+                    <span>Certificates</span>
+                  </div>
+                  <h4 className="mt-2 font-display text-base font-bold text-[#F4F7FF]">
+                    Public Verification
+                  </h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#A5B1CC]">
+                    Earned through learning paths and assessments with unique IDs and public verification.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-6 flex items-center justify-between border-t border-[#F4F7FF]/12 pt-4 font-mono text-xs">
+          <span className="text-[#A5B1CC]">EdTech · Gamified Coding Platform</span>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#22D3EE] hover:underline"
+          >
+            <span>View Live Project</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 06 — AIVORA: Honest AI Tool In Active Development (no invented features) */
 function AivoraVisual() {
   const prefersReducedMotion = useReducedMotion();
 
