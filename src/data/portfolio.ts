@@ -456,3 +456,549 @@ export const JOURNEY_STEPS = [
       'Reached the Build4MDA semi-finals with FiscalPulse and Cash Water Flow, alongside building YAPO (proposing a dollar account) for the OPay competition.',
   },
 ];
+
+export type SearchTab = 'all' | 'projects' | 'about' | 'skills' | 'experience';
+
+export type FaviconKind =
+  | 'shalom'
+  | 'codequest'
+  | 'workly'
+  | 'camera'
+  | 'fiscal'
+  | 'github'
+  | 'linkedin'
+  | 'wuerld'
+  | 'aivora'
+  | 'yapo'
+  | 'paylens'
+  | 'skills'
+  | 'experience'
+  | 'contact';
+
+export interface SearchResultEntry {
+  id: string;
+  rank: number;
+  category: 'profile' | 'project' | 'social' | 'skills' | 'experience' | 'contact';
+  tabs: SearchTab[];
+  siteName: string;
+  breadcrumb: string;
+  favicon: FaviconKind;
+  title: string;
+  url?: string;
+  githubUrl?: string;
+  internalTab?: SearchTab;
+  statusText?: string;
+  statusTone?: 'live' | 'dev' | 'hackathon';
+  metaParts?: string[];
+  description: string;
+  sitelinks?: {
+    title: string;
+    subtitle: string;
+    targetTab: SearchTab;
+  }[];
+  subComponents?: {
+    name: string;
+    role: string;
+    points: string[];
+  }[];
+  highlights?: string[];
+  architectureNote?: string;
+  keywords: string[];
+}
+
+export const SEARCH_RESULTS: SearchResultEntry[] = [
+  {
+    id: 'profile-main',
+    rank: 1,
+    category: 'profile',
+    tabs: ['all', 'about'],
+    siteName: 'Shalom Akinade Eniola',
+    breadcrumb: 'akinade-shalom-eniola.vercel.app › profile',
+    favicon: 'shalom',
+    title: 'Shalom Akinade Eniola — Full-stack Developer',
+    internalTab: 'about',
+    metaParts: ['AI Engineer', 'Computer Science Student', 'Federal University of Lafia'],
+    description:
+      "I'm Akinade Shalom Eniola, a 19-year-old full-stack developer, product builder, and Computer Science student at the Federal University of Lafia (FULAFIA), Nigeria—turning ideas into live products across EdTech, productivity, diagnostics, and public finance.",
+    sitelinks: [
+      {
+        title: 'Projects & Shipped Products',
+        subtitle: 'CodeQuest, Workly, Camera Busy, FiscalPulse & more',
+        targetTab: 'projects',
+      },
+      {
+        title: 'About & Focus Areas',
+        subtitle: '19-year-old CS student at FULAFIA building practical software',
+        targetTab: 'about',
+      },
+      {
+        title: 'Technical Skills & Stack',
+        subtitle: 'React, Next.js, TypeScript, Node.js, Firebase & Supabase',
+        targetTab: 'skills',
+      },
+      {
+        title: 'Experience & Recognition',
+        subtitle: 'Build4MDA Semi-Finalist, OPay & PayPal hackathons',
+        targetTab: 'experience',
+      },
+    ],
+    keywords: [
+      'shalom',
+      'akinade',
+      'eniola',
+      'full-stack',
+      'fullstack',
+      'developer',
+      'ai',
+      'engineer',
+      'about',
+      'profile',
+      'bio',
+      'fulafia',
+      'lafia',
+      'nigeria',
+      'computer science',
+      'student',
+      '19',
+      'product builder',
+    ],
+  },
+  {
+    id: 'codequest',
+    rank: 2,
+    category: 'project',
+    tabs: ['all', 'projects'],
+    siteName: 'CodeQuest',
+    breadcrumb: 'https://code-quest-eight-gamma.vercel.app',
+    favicon: 'codequest',
+    title: 'CodeQuest — Gamified Coding Education Platform',
+    url: 'https://code-quest-eight-gamma.vercel.app/',
+    statusText: 'Live',
+    statusTone: 'live',
+    metaParts: ['Founder & Full-Stack Developer', 'EdTech / Educational Technology'],
+    description:
+      'CodeQuest is a gamified coding education platform that transforms programming education into an interactive learning experience. Featuring structured learning paths (Python, Web, and Logic), coding challenges, quests, progress tracking, certificates with public verification, and achievements.',
+    subComponents: PROJECTS.find((p) => p.id === 'codequest')?.subComponents,
+    highlights: PROJECTS.find((p) => p.id === 'codequest')?.highlights,
+    architectureNote: PROJECTS.find((p) => p.id === 'codequest')?.architectureNote,
+    keywords: [
+      'codequest',
+      'project',
+      'projects',
+      'edtech',
+      'education',
+      'python',
+      'javascript',
+      'typescript',
+      'react',
+      'full-stack',
+      'backend',
+      'gamified',
+      'learning',
+      'certificates',
+      'founder',
+      'live',
+      'coding',
+    ],
+  },
+  {
+    id: 'workly',
+    rank: 3,
+    category: 'project',
+    tabs: ['all', 'projects'],
+    siteName: 'Workly',
+    breadcrumb: 'https://get-workly.vercel.app',
+    favicon: 'workly',
+    title: 'Workly — AI-assisted Productivity Platform',
+    url: 'https://get-workly.vercel.app/',
+    statusText: 'Live',
+    statusTone: 'live',
+    metaParts: ['Launched Nov 2026', '30+ Registered Users', 'Productivity'],
+    description:
+      'Workly is a live productivity platform designed to help people organise responsibilities, manage tasks and goals, plan their weeks, and maintain daily focus—powered by AI-assisted productivity workflows.',
+    highlights: PROJECTS.find((p) => p.id === 'workly')?.highlights,
+    architectureNote: PROJECTS.find((p) => p.id === 'workly')?.architectureNote,
+    keywords: [
+      'workly',
+      'project',
+      'projects',
+      'productivity',
+      'ai',
+      'tasks',
+      'goals',
+      'weekly',
+      'focus',
+      'react',
+      'javascript',
+      'typescript',
+      'live',
+      'users',
+    ],
+  },
+  {
+    id: 'camera-busy',
+    rank: 4,
+    category: 'project',
+    tabs: ['all', 'projects'],
+    siteName: 'Camera Busy',
+    breadcrumb: 'https://camera-busy24.vercel.app',
+    favicon: 'camera',
+    title: 'Camera Busy — Browser-based Camera Diagnostic Tool',
+    url: 'https://camera-busy24.vercel.app/',
+    githubUrl: 'https://github.com/shalomakinade5-hash/Camera-busy-.git',
+    statusText: 'In Development',
+    statusTone: 'dev',
+    metaParts: ['Webcam Diagnostics', 'Polar $5 Integration', 'GitHub Repo Available'],
+    description:
+      'Paid web-based webcam diagnostic and troubleshooting tool helping users investigate busy camera conflicts, browser permissions, black screens, Windows privacy settings, and driver issues—with server-side Polar payment and webhook verification in active development.',
+    highlights: PROJECTS.find((p) => p.id === 'camera-busy')?.highlights,
+    architectureNote: PROJECTS.find((p) => p.id === 'camera-busy')?.architectureNote,
+    keywords: [
+      'camera busy',
+      'project',
+      'projects',
+      'webcam',
+      'diagnostics',
+      'troubleshooting',
+      'polar',
+      'payment',
+      'webhook',
+      'backend',
+      'server',
+      'javascript',
+      'react',
+      'github',
+    ],
+  },
+  {
+    id: 'fiscal-pulse',
+    rank: 5,
+    category: 'project',
+    tabs: ['all', 'projects', 'experience'],
+    siteName: 'FiscalPulse + Cash Water Flow',
+    breadcrumb: 'https://fiscal-pulse-and-cash-flow-em76.vercel.app',
+    favicon: 'fiscal',
+    title: 'FiscalPulse — Public Fiscal Intelligence Platform',
+    url: 'https://fiscal-pulse-and-cash-flow-em76.vercel.app/',
+    statusText: 'Live',
+    statusTone: 'live',
+    metaParts: ['Build4MDA — Semi-Finalist', 'Paired with Cash Water Flow', 'Public Finance'],
+    description:
+      'Integrated public-fiscal decision-support platform pairing FiscalPulse (Nigerian government revenue forecasting with Low/Expected/High scenarios, deterministic modeling, and shock simulation) with Cash Water Flow for expenditure prioritisation and allocation strategies.',
+    subComponents: PROJECTS.find((p) => p.id === 'fiscal-pulse-cash-water-flow')?.subComponents,
+    architectureNote: PROJECTS.find((p) => p.id === 'fiscal-pulse-cash-water-flow')?.architectureNote,
+    keywords: [
+      'fiscalpulse',
+      'fiscal',
+      'cash water flow',
+      'project',
+      'projects',
+      'build4mda',
+      'semi-finalist',
+      'public finance',
+      'nigeria',
+      'forecasting',
+      'react',
+      'typescript',
+      'javascript',
+      'experience',
+      'recognition',
+    ],
+  },
+  {
+    id: 'github-profile',
+    rank: 6,
+    category: 'social',
+    tabs: ['all', 'about', 'skills'],
+    siteName: 'GitHub',
+    breadcrumb: 'https://github.com › shalomakinade5-hash',
+    favicon: 'github',
+    title: "GitHub — Shalom's Developer Profile",
+    url: 'https://github.com/shalomakinade5-hash',
+    metaParts: ['@shalomakinade5-hash', 'Repositories & Source Code'],
+    description:
+      'Explore open repositories, TypeScript and JavaScript web applications, React and Next.js frontends, Node.js backends, and active product engineering work by Akinade Shalom Eniola.',
+    keywords: [
+      'github',
+      'code',
+      'repositories',
+      'repo',
+      'open source',
+      'javascript',
+      'typescript',
+      'react',
+      'next.js',
+      'node.js',
+      'backend',
+      'skills',
+      'developer',
+    ],
+  },
+  {
+    id: 'linkedin-profile',
+    rank: 7,
+    category: 'social',
+    tabs: ['all', 'about', 'experience'],
+    siteName: 'LinkedIn',
+    breadcrumb: 'https://www.linkedin.com › in › shalom-akinade',
+    favicon: 'linkedin',
+    title: 'LinkedIn — Professional Profile',
+    url: 'https://www.linkedin.com/in/shalom-akinade-457240321',
+    metaParts: ['Akinade Shalom Eniola', 'Computer Science · FULAFIA'],
+    description:
+      'Connect with Akinade Shalom Eniola on LinkedIn—Full-Stack Developer, AI Engineer, Product Builder, and 19-year-old Computer Science student at Federal University of Lafia, Nigeria.',
+    keywords: [
+      'linkedin',
+      'profile',
+      'experience',
+      'work experience',
+      'contact',
+      'connect',
+      'about',
+      'professional',
+      'fulafia',
+      'developer',
+    ],
+  },
+  {
+    id: 'wuerld-boost',
+    rank: 8,
+    category: 'project',
+    tabs: ['all', 'projects'],
+    siteName: 'Wuerld Boost',
+    breadcrumb: 'https://wuerldboost.online',
+    favicon: 'wuerld',
+    title: 'Wuerld Boost — Social Media Marketing (SMM) Panel',
+    url: 'https://wuerldboost.online/',
+    statusText: 'Live',
+    statusTone: 'live',
+    metaParts: ['Social Media Marketing', 'Digital Platform'],
+    description:
+      'Wuerld Boost is a live Social Media Marketing (SMM) panel providing a digital platform for accessing social media marketing and growth services at wuerldboost.online.',
+    highlights: PROJECTS.find((p) => p.id === 'wuerld-boost')?.highlights,
+    keywords: [
+      'wuerld boost',
+      'smm',
+      'social media marketing',
+      'project',
+      'projects',
+      'live',
+      'digital platform',
+      'web application',
+    ],
+  },
+  {
+    id: 'aivora',
+    rank: 9,
+    category: 'project',
+    tabs: ['all', 'projects'],
+    siteName: 'AIVORA',
+    breadcrumb: 'akinade-shalom-eniola.vercel.app › projects › aivora',
+    favicon: 'aivora',
+    title: 'AIVORA — AI Tool (In Development)',
+    internalTab: 'projects',
+    statusText: 'In Development',
+    statusTone: 'dev',
+    metaParts: ['AI', 'Technology', 'Active Product Development'],
+    description:
+      'AIVORA is an AI tool currently in active development by Akinade Shalom Eniola.',
+    keywords: ['aivora', 'ai', 'artificial intelligence', 'project', 'projects', 'in development'],
+  },
+  {
+    id: 'yapo',
+    rank: 10,
+    category: 'project',
+    tabs: ['all', 'projects', 'experience'],
+    siteName: 'YAPO · OPay Hackathon',
+    breadcrumb: 'akinade-shalom-eniola.vercel.app › hackathons › yapo',
+    favicon: 'yapo',
+    title: 'YAPO — OPay Hackathon Project (Dollar Account Proposal)',
+    internalTab: 'experience',
+    statusText: 'OPay Hackathon Project',
+    statusTone: 'hackathon',
+    metaParts: ['Hackathon Project', 'Fintech'],
+    description:
+      'YAPO is the project built for the OPay competition—proposing a dollar account within OPay under hackathon timelines.',
+    keywords: ['yapo', 'opay', 'hackathon', 'experience', 'work experience', 'project', 'projects', 'fintech'],
+  },
+  {
+    id: 'paylens',
+    rank: 11,
+    category: 'project',
+    tabs: ['all', 'projects', 'experience'],
+    siteName: 'PayLens · PayPal Hackathon',
+    breadcrumb: 'akinade-shalom-eniola.vercel.app › hackathons › paylens',
+    favicon: 'paylens',
+    title: 'PayLens — PayPal Hackathon Project',
+    internalTab: 'experience',
+    statusText: 'PayPal Hackathon Project',
+    statusTone: 'hackathon',
+    metaParts: ['Fintech | AI', 'Recovery starts with clarity.'],
+    description:
+      'PayLens is a PayPal Hackathon entry built around fintech and AI with the tagline "Recovery starts with clarity."',
+    keywords: ['paylens', 'paypal', 'hackathon', 'ai', 'fintech', 'experience', 'work experience', 'project', 'projects'],
+  },
+  {
+    id: 'skills-overview',
+    rank: 12,
+    category: 'skills',
+    tabs: ['all', 'skills'],
+    siteName: 'Skills & Technical Stack',
+    breadcrumb: 'akinade-shalom-eniola.vercel.app › skills',
+    favicon: 'skills',
+    title: 'Technical Skills: React, TypeScript, Node.js, Firebase & Supabase',
+    internalTab: 'skills',
+    metaParts: ['Frontend', 'Backend', 'Databases', 'Development Tools'],
+    description:
+      'Core stack spanning HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Firebase, Supabase, Git, GitHub, VS Code, and Vercel—plus guided Python learning paths in CodeQuest and CS coursework.',
+    keywords: [
+      'skills',
+      'stack',
+      'technologies',
+      'html',
+      'css',
+      'javascript',
+      'typescript',
+      'react',
+      'next.js',
+      'nextjs',
+      'tailwind',
+      'node',
+      'node.js',
+      'backend',
+      'frontend',
+      'firebase',
+      'supabase',
+      'database',
+      'databases',
+      'sql',
+      'python',
+      'git',
+      'vercel',
+      'api',
+    ],
+  },
+  {
+    id: 'experience-overview',
+    rank: 13,
+    category: 'experience',
+    tabs: ['all', 'experience'],
+    siteName: 'Experience & Recognition',
+    breadcrumb: 'akinade-shalom-eniola.vercel.app › experience',
+    favicon: 'experience',
+    title: 'Experience, Hackathons & Journey — Build4MDA Semi-Finalist & FULAFIA',
+    internalTab: 'experience',
+    metaParts: ['Build4MDA Semi-Finalist', 'Founder at CodeQuest', 'FULAFIA CS Student'],
+    description:
+      'From Computer Science studies at Federal University of Lafia to founding CodeQuest, launching Workly (30+ users), reaching the Build4MDA semi-finals with FiscalPulse + Cash Water Flow, and competing in OPay and PayPal hackathons.',
+    keywords: [
+      'experience',
+      'work experience',
+      'journey',
+      'recognition',
+      'build4mda',
+      'semi-finalist',
+      'hackathon',
+      'opay',
+      'paypal',
+      'fulafia',
+      'founder',
+      'career',
+      'milestones',
+    ],
+  },
+  {
+    id: 'contact-overview',
+    rank: 14,
+    category: 'contact',
+    tabs: ['all', 'about'],
+    siteName: 'Contact Shalom',
+    breadcrumb: 'akinade-shalom-eniola.vercel.app › contact',
+    favicon: 'contact',
+    title: 'Contact Akinade Shalom Eniola — Email, Phone & Collaboration',
+    url: `mailto:${PERSONAL.email}`,
+    internalTab: 'about',
+    metaParts: [PERSONAL.email, PERSONAL.phoneDisplay],
+    description:
+      'Reach Akinade Shalom Eniola directly for full-stack development, AI-assisted web products, technical collaborations, and software engineering opportunities.',
+    keywords: [
+      'contact',
+      'email',
+      'phone',
+      'hire',
+      'collaborate',
+      'message',
+      'akinadeshalom2@gmail.com',
+      'reach',
+      'about',
+    ],
+  },
+];
+
+export const AUTOCOMPLETE_SUGGESTIONS: string[] = [
+  'Shalom Akinade Eniola',
+  'Projects',
+  'Python',
+  'JavaScript',
+  'React',
+  'AI',
+  'Backend',
+  'About',
+  'Contact',
+  'Skills',
+  'Work experience',
+  'CodeQuest',
+  'Workly',
+  'Camera Busy',
+  'FiscalPulse',
+  'Supabase',
+  'Firebase',
+  'Wuerld Boost',
+];
+
+export const PEOPLE_ALSO_ASK = [
+  {
+    id: 'paa-who',
+    question: 'Who is Shalom Akinade Eniola?',
+    answer:
+      'Akinade Shalom Eniola is a 19-year-old Full-Stack Developer, AI Engineer, and Computer Science student at the Federal University of Lafia (FULAFIA), Nigeria. He builds practical web applications including CodeQuest, Workly, FiscalPulse + Cash Water Flow, Camera Busy, and Wuerld Boost.',
+    targetTab: 'about' as SearchTab,
+    linkLabel: 'View About & Profile',
+  },
+  {
+    id: 'paa-stack',
+    question: 'What technologies and databases does Shalom work with?',
+    answer:
+      'His primary stack includes HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Firebase, Supabase, Git, GitHub, VS Code, and Vercel—alongside building Python learning paths in CodeQuest and exploring applied AI integrations.',
+    targetTab: 'skills' as SearchTab,
+    linkLabel: 'Explore Skills & Stack',
+  },
+  {
+    id: 'paa-experience',
+    question: 'What projects and competitions has Shalom built for?',
+    answer:
+      'He founded and built CodeQuest (live EdTech platform), launched Workly (30+ registered users), reached the Build4MDA semi-finals with FiscalPulse + Cash Water Flow, built Camera Busy and Wuerld Boost, and shipped hackathon projects YAPO (OPay) and PayLens (PayPal).',
+    targetTab: 'experience' as SearchTab,
+    linkLabel: 'View Experience & Recognition',
+  },
+  {
+    id: 'paa-contact',
+    question: 'How can I contact Shalom Akinade Eniola for a project?',
+    answer:
+      'You can email him directly at akinadeshalom2@gmail.com, call +234 902 484 1176, or connect via GitHub (shalomakinade5-hash) and LinkedIn.',
+    targetTab: 'about' as SearchTab,
+    linkLabel: 'Open Contact Details',
+  },
+];
+
+export const RELATED_SEARCHES: string[] = [
+  'Projects',
+  'React',
+  'Python',
+  'JavaScript',
+  'Backend',
+  'AI',
+  'Work experience',
+  'Contact',
+];
+
